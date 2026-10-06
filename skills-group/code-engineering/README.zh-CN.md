@@ -35,6 +35,7 @@ skills-group/code-engineering/
 │   ├── code-comments.md
 │   ├── engineering-documentation.md
 │   ├── verification.md
+│   ├── git-commit-protocol.md
 │   ├── review-system.md
 │   └── artifact-protocol.md
 └── skills/
@@ -44,6 +45,7 @@ skills-group/code-engineering/
     ├── refactor/
     ├── code-comments/
     ├── engineering-documentation/
+    ├── git-commit/
     ├── solution-review/
     ├── code-review/
     └── review-followup/
@@ -114,6 +116,7 @@ package / app / module
 | 4. 实施与验证 | `$refactor <approved-plan-or-scope>` | 在批准 Scope 内连续实施行为保持式重构，并完成 Scope 级验证 | 可在批准范围内改代码 |
 | 支撑 | `$code-comments <scope>` | 为源码补充/同步结构化语义注释，让人和 AI 理解需求、能力、职责、边界、不变量与生命周期 | 只改源码注释/Doc Comment，不改运行行为 |
 | 支撑 | `$engineering-documentation <scope>` | 维护 README、AGENTS、ADR、Architecture Index 与模块工程文档 | 只改工程文档，不改运行行为或源码注释 |
+| 支撑 | `$git-commit` | 生成/验证符合项目规范的提交信息，按需记录 Lore 决策上下文，并验证提交不含 AI/工具署名 | 调用以提交时可创建本地提交；支持只生成信息；push 需用户要求 |
 | 可选 Review | `$solution-review <artifact>` | 用户需要第二意见时审查 PRD、Spec、技术方案、架构方案或重构计划 | 只审查 |
 | 可选 Review | `$code-review <scope>` | 用户需要独立质量保证时审查实际实现 | 只审查 |
 | 可选 Review | `$review-followup <report>` | 用户决定处理 Review Findings 时，独立验证并只处理成立的问题 | 可按需修改方案 artifact 或代码 |
@@ -170,6 +173,8 @@ Implementation / existing code
   ├─→ $code-comments <scope>
   └─→ $engineering-documentation <scope>
 ```
+
+准备提交选定变更时调用 `$git-commit`，也可要求只生成提交信息。它优先遵循目标项目规范，默认使用中文 Conventional Commits 与按需 Lore trailers，并检查实际提交中的署名注入。提交由用户决定，不是自动执行的生命周期阶段。
 
 重构本身应同步**直接被改动影响**的关键注释/文档；如果需要一次专门的全 Scope 注释或工程文档治理，再调用对应支撑 Skill。
 

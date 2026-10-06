@@ -102,6 +102,8 @@ skills-group/<group>/.generated/
 
 同时提供独立、可选的 Review 子系统，可复用于重构、Feature、Bugfix、架构方案和普通代码开发。
 
+`git-commit` 支撑 Skill 按目标项目规范生成并验证提交信息，默认使用中文 Conventional Commits 与按需 Lore 决策 trailers，并检查提交中的 AI/工具署名注入。用户要求时创建本地提交，也支持只生成信息。
+
 默认工程基线强调：Refactoring、Clean Code、Module-first 与分层架构、Ports & Adapters、在真实变化点使用 Strategy / Plugin、面向人和 AI 的结构化语义上下文、Anti-overengineering，以及基于证据的验证。
 
 

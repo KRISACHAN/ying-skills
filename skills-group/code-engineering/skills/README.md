@@ -10,6 +10,7 @@
 | `refactor` | 执行已批准 Scope 的重构并完成验证 |
 | `code-comments` | 为代码补充/同步结构化语义注释，让人和 AI 理解需求、能力、职责、边界与不变量 |
 | `engineering-documentation` | 维护 README、AGENTS、ADR、架构索引与模块级工程文档 |
+| `git-commit` | 按项目规范生成/验证提交信息，按需记录 Lore 决策并创建本地提交，检查并清除新提交中的 AI/工具署名；支持只生成信息 |
 | `solution-review` | 按需审查 PRD/Spec/技术方案/重构方案 |
 | `code-review` | 按需审查实际代码实现与验证缺口 |
 | `review-followup` | 按需验证并处理 Review Findings |
@@ -28,6 +29,7 @@ project-guardrails          # 通常每项目一次
 ```text
 code-comments
 engineering-documentation
+git-commit                # 用户要求提交或只生成信息时调用
 ```
 
 `code-comments` 不是“尽量少写注释”，而是让代码形成可理解的局部知识层。注释应按需要表达 `Purpose / Capability / Responsibility / Boundary / Contract / Lifecycle / Tradeoff` 等语义，不为注释而注释，也不机械复述代码。

@@ -102,6 +102,8 @@ Support capabilities include separate **structured code comments** and **enginee
 
 An independent optional Review subsystem can be applied to refactoring, features, bug fixes, architecture proposals, and ordinary implementation work.
 
+The `git-commit` support Skill drafts and validates messages using target-project conventions, defaults to Chinese Conventional Commits with selective Lore decision trailers, and verifies commits for injected AI/tool attribution. It creates local commits when requested and supports message-only drafts.
+
 The default engineering baseline emphasizes Refactoring, Clean Code, module-first and layered architecture, Ports & Adapters, Strategy/Plugin where justified, structured semantic context for humans and AI, anti-overengineering, and evidence-based verification.
 
 

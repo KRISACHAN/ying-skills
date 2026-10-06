@@ -35,6 +35,7 @@ skills-group/code-engineering/
 │   ├── code-comments.md
 │   ├── engineering-documentation.md
 │   ├── verification.md
+│   ├── git-commit-protocol.md
 │   ├── review-system.md
 │   └── artifact-protocol.md
 └── skills/
@@ -44,6 +45,7 @@ skills-group/code-engineering/
     ├── refactor/
     ├── code-comments/
     ├── engineering-documentation/
+    ├── git-commit/
     ├── solution-review/
     ├── code-review/
     └── review-followup/
@@ -106,6 +108,7 @@ Split only when responsibility, contract, rollback/migration risk, verification 
 | 4. Implementation | `$refactor <approved-plan-or-scope>` | Execute the approved scope in small behavior-preserving steps and verify the whole scope | May change code within approved scope |
 | Support | `$code-comments <scope>` | Add/synchronize structured semantic code comments for requirements, capabilities, responsibilities, boundaries, invariants, lifecycle, and tradeoffs | Comments/doc-comments only; no runtime behavior change |
 | Support | `$engineering-documentation <scope>` | Maintain README, AGENTS, ADRs, architecture indexes, and focused engineering docs | Engineering docs only; no runtime behavior or source-comment changes |
+| Support | `$git-commit` | Draft/validate project-compliant messages, record selective Lore context, and verify commits without AI/tool attribution | Local commit when invoked to commit; message-only mode available; push requires a user request |
 | Optional Review | `$solution-review <artifact>` | Review a PRD/spec/design/refactor plan when the user wants a second opinion | Review only |
 | Optional Review | `$code-review <scope>` | Review an implementation when the user wants independent assurance | Review only |
 | Optional Review | `$review-followup <report>` | Validate selected findings and resolve only valid ones | May change solution artifacts or code as required |
@@ -162,6 +165,8 @@ Implementation / existing code
   ├─→ $code-comments <scope>
   └─→ $engineering-documentation <scope>
 ```
+
+Invoke `$git-commit` when ready to commit selected changes, or request a message-only draft. It follows target-project conventions, defaults to Chinese Conventional Commits with selective Lore trailers, and verifies the actual commit message for injected attribution. Commit is a user-selected action, not an automatic lifecycle stage.
 
 A refactor should still synchronize comments/docs directly made stale by its own changes. Use the support Skills for dedicated scope-wide comment or documentation work.
 
