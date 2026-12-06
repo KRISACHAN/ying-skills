@@ -24,7 +24,7 @@ ying-skills/
     │   ├── README.zh-CN.md
     │   ├── references/
     │   └── skills/
-    └── book-translation/
+    └── book-workflows/
         ├── README.md
         ├── README.zh-CN.md
         ├── references/
@@ -149,6 +149,6 @@ pnpm migrate -- \
 
 Then invoke the generated `local-workspace` Skill. It guides workspace-root selection, read-only/read-write mode selection, filesystem MCP setup, OpenAI Secure MCP Tunnel, ChatGPT connection, and end-to-end verification. Read-only is the default; enabling writes must not broaden the authorized workspace roots.
 
-### [Book Translation](./skills-group/book-translation/)
+### [Book Workflows](./skills-group/book-workflows/)
 
-A portable Skill for translating book files, scans, and web editions. Markdown checkpoints let the Agent resume at the first unverified unit and continue through manuscript delivery.
+Portable Skills for saving public web books and translating book files, scans, and web editions. A local source package connects web collection to translation, and Markdown checkpoints let each task resume after an interruption.

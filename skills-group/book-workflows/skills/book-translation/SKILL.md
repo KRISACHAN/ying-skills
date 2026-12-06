@@ -1,11 +1,13 @@
 ---
 name: book-translation
-description: Translates an entire book or a specified range from files, scans, or a web edition. Use for hands-off book translation, resuming an interrupted translation, or delivering a complete manuscript with source-aligned review, coverage checks, and output in formats supported by the host.
+description: Translates an entire book or a specified range from files, scans, or a web edition. Use for hands-off or resumed book translation with source-aligned review, coverage checks, and delivery in requested formats such as PDF, Word, or Markdown when available in the host.
 ---
 
 # 书籍翻译
 
-收到原书文件、网页入口或已有任务资料后，直接执行到指定范围验收。入口示例为 `$book-translation 把这本书翻成简体中文`。用户只给原书时，默认按该版本全书翻成简体中文，交付 Markdown 和完成报告，宿主支持时一并交付 Word。延续任务时继承已有的版本、范围、目标语言和交付要求，用户的新要求优先。
+收到原书文件、网页入口、`book-crawl` 原文资料包的 `SOURCE.md` 或已有任务资料后，直接执行到指定范围验收。入口示例为 `$book-translation 把这本书翻成简体中文，只交付 PDF`。用户只给原书时，默认按该版本全书翻成简体中文，交付 Markdown 和完成报告，宿主支持时一并交付 Word。延续任务时继承已有的版本、范围、目标语言和交付要求，用户的新要求优先。
+
+用户可指定一种或多种成品格式。PDF 为 `.pdf`，Word 默认 `.docx`，Markdown 或 MD 为 `.md`。从同一份审定稿导出所选格式；用户明确只要一种时，其他底稿留作任务档案。可用的其他格式沿用同样的导出与验收流程。
 
 本 Skill 由 Markdown 指令组成。主流程使用宿主已有的原文读取、翻译和持久写入能力。提取、OCR、文本比较和装订按书籍及宿主选用可用工具。交接依据为可直接读取的 Markdown 档案。
 
@@ -20,10 +22,10 @@ description: Translates an entire book or a specified range from files, scans, o
 
 首次开工或恢复前读取 [原书、任务档案与交付规范](references/workflow.md)。
 
-1. **勘察和建档。** 确认版本、范围、阅读顺序和输出位置。原书只读。提取原文快照，根据原书结构或实物顺序建立有序清单。登记类型、结构元素和读取限制，给每个翻译或保留单元分配稳定 ID。
+1. **勘察和建档。** 确认版本、范围、阅读顺序、输出格式和位置，探查所需的导出能力。原书只读。提取原文快照，根据原书结构或实物顺序建立有序清单。登记类型、结构元素和读取限制，给每个翻译或保留单元分配稳定 ID。
 2. **试译。** 选取代表性单元，覆盖本书最容易出错的内容。按用户指定或本书适用的译名与译风自行对照审校，校准通过后纳入正式稿。
 3. **成批全译。** 按完整语义与结构划分批次。每批读取相关原文、相邻上下文、译风和术语，完整翻译并逐单元对照审校。完成结构和语言检查，记录合理保留项。依次保存已审稿、审校记录和进度，再进入下一批。
 4. **恢复与回改。** 用原文清单、实际译稿和审校记录确定首个未通过的单元，从该处继续。有效的已审稿直接复用。对改动过或状态不确定的部分重新审校，保留用户修订。版本或范围变化时先核对差异。
-5. **验收和交付。** 从原书独立核对清单范围，并将通过审校的单元各合入一次。核对顺序、文本和结构后交付成品与报告。若用户指定格式不可生成，先交付其余可用成品并记录具体阻碍。全部必需项通过后标记完成。
+5. **验收和交付。** 从原书独立核对清单范围，并将通过审校的单元各合入一次。核对顺序、文本和结构后交付所选成品与报告。若某个指定格式不可生成，先交付已通过验收的其他所选格式并记录具体阻碍。全部必需项通过后标记完成。
 
 最终回复给出交付文件位置、实际覆盖范围和需要知道的遗留事项。若仍受阻，给出进度文件位置、实际完成范围及阻碍。
