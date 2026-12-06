@@ -2,7 +2,7 @@
 
 # ying-skills
 
-面向真实软件项目的通用 AI Coding Skill Groups 与迁移工具。
+可复用的 AI Skill Groups 与本地项目迁移工具。
 
 仓库将每个 Skill Group 维护为与具体 AI 工具无关的统一源码，再根据不同工具生成对应的项目级 Skills 目录格式，并支持直接合并迁移到已有项目。
 
@@ -19,7 +19,12 @@ ying-skills/
     │   ├── README.zh-CN.md
     │   ├── references/
     │   └── skills/
-    └── chatgpt-integration/
+    ├── chatgpt-integration/
+    │   ├── README.md
+    │   ├── README.zh-CN.md
+    │   ├── references/
+    │   └── skills/
+    └── book-translation/
         ├── README.md
         ├── README.zh-CN.md
         ├── references/
@@ -143,3 +148,7 @@ pnpm migrate -- \
 ```
 
 迁移完成后调用生成的 `local-workspace` Skill。它会指导完成 Workspace Root 选择、只读 / 读写模式选择、Filesystem MCP、OpenAI Secure MCP Tunnel、ChatGPT 连接和端到端验证。默认保持只读；开启写权限时不能扩大已授权目录范围。
+
+### [Book Translation](./skills-group/book-translation/README.zh-CN.md)
+
+可迁移的书籍翻译 Skill，适用于本地书稿、扫描件和网页版本。Agent 通过 Markdown 档案保存进度，并从第一个未通过审校的单元接续直至交付。

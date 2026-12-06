@@ -2,7 +2,7 @@
 
 # ying-skills
 
-Reusable AI coding skill groups and migration tooling for real software projects.
+Reusable AI skill groups and migration tooling for local projects.
 
 The repository keeps each skill group in a tool-neutral source format, then generates and merges the corresponding project-level skill layout for supported AI coding tools.
 
@@ -19,7 +19,12 @@ ying-skills/
     │   ├── README.zh-CN.md
     │   ├── references/
     │   └── skills/
-    └── chatgpt-integration/
+    ├── chatgpt-integration/
+    │   ├── README.md
+    │   ├── README.zh-CN.md
+    │   ├── references/
+    │   └── skills/
+    └── book-translation/
         ├── README.md
         ├── README.zh-CN.md
         ├── references/
@@ -143,3 +148,7 @@ pnpm migrate -- \
 ```
 
 Then invoke the generated `local-workspace` Skill. It guides workspace-root selection, read-only/read-write mode selection, filesystem MCP setup, OpenAI Secure MCP Tunnel, ChatGPT connection, and end-to-end verification. Read-only is the default; enabling writes must not broaden the authorized workspace roots.
+
+### [Book Translation](./skills-group/book-translation/)
+
+A portable Skill for translating book files, scans, and web editions. Markdown checkpoints let the Agent resume at the first unverified unit and continue through manuscript delivery.
