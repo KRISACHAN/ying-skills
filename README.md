@@ -46,21 +46,22 @@ pnpm migrate
 Generate a specific group/tool combination:
 
 ```bash
-pnpm generate -- --group code-engineering --tool codex
-pnpm generate -- --group code-engineering --tool claude --tool gemini
-pnpm generate -- --group chatgpt-integration --tool codex
+pnpm generate --group code-engineering --tool codex
+pnpm generate --group code-engineering --tool claude --tool gemini
+pnpm generate --group chatgpt-integration --tool codex
+pnpm generate --group book-workflows --tool antigravity
 ```
 
 Non-interactive migration:
 
 ```bash
-pnpm migrate -- \
+pnpm migrate \
   --path ../ying-knowledge \
   --group code-engineering \
   --tool codex
 
 # Example: install the ChatGPT local/private integration skills
-pnpm migrate -- \
+pnpm migrate \
   --path ../your-project \
   --group chatgpt-integration \
   --tool codex
@@ -73,11 +74,14 @@ Migration is merge-based: unrelated project files are preserved and colliding ge
 | Tool | Project-level Skills directory |
 | --- | --- |
 | OpenAI Codex | `.agents/skills/` |
+| Google Antigravity | `.agents/skills/` |
 | Cursor | `.cursor/skills/` |
 | Gemini CLI | `.gemini/skills/` |
 | Claude Code | `.claude/skills/` |
 | Kiro | `.kiro/skills/` |
 | GitHub Copilot | `.github/skills/` |
+
+Selecting Codex and Antigravity together migrates one shared copy to `.agents/skills/`. [Antigravity skill locations](https://antigravity.google/docs/skills/)
 
 Generated artifacts are written under:
 

@@ -46,21 +46,22 @@ pnpm migrate
 只生成指定 Group / 工具：
 
 ```bash
-pnpm generate -- --group code-engineering --tool codex
-pnpm generate -- --group code-engineering --tool claude --tool gemini
-pnpm generate -- --group chatgpt-integration --tool codex
+pnpm generate --group code-engineering --tool codex
+pnpm generate --group code-engineering --tool claude --tool gemini
+pnpm generate --group chatgpt-integration --tool codex
+pnpm generate --group book-workflows --tool antigravity
 ```
 
 非交互迁移：
 
 ```bash
-pnpm migrate -- \
+pnpm migrate \
   --path ../ying-knowledge \
   --group code-engineering \
   --tool codex
 
 # 示例：安装 ChatGPT 本地 / 私有环境接入 Skills
-pnpm migrate -- \
+pnpm migrate \
   --path ../your-project \
   --group chatgpt-integration \
   --tool codex
@@ -73,11 +74,14 @@ pnpm migrate -- \
 | 工具 | 项目级 Skills 目录 |
 | --- | --- |
 | OpenAI Codex | `.agents/skills/` |
+| Google Antigravity | `.agents/skills/` |
 | Cursor | `.cursor/skills/` |
 | Gemini CLI | `.gemini/skills/` |
 | Claude Code | `.claude/skills/` |
 | Kiro | `.kiro/skills/` |
 | GitHub Copilot | `.github/skills/` |
+
+同时选择 Codex 和 Antigravity 时，迁移工具只向 `.agents/skills/` 写入一份 Skills。[Antigravity 官方目录说明](https://antigravity.google/docs/skills/)
 
 生成产物位于：
 

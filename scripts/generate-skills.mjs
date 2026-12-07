@@ -8,6 +8,7 @@ export const groupsRoot = path.join(repoRoot, 'skills-group');
 
 export const TOOL_LAYOUTS = Object.freeze({
   codex: { label: 'OpenAI Codex', root: '.agents' },
+  antigravity: { label: 'Google Antigravity', root: '.agents' },
   cursor: { label: 'Cursor', root: '.cursor' },
   gemini: { label: 'Gemini CLI', root: '.gemini' },
   claude: { label: 'Claude Code', root: '.claude' },
@@ -122,7 +123,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm generate -- [options]\n\nOptions:\n  -g, --group <name>  Generate one skill group (repeatable)\n  -t, --tool <name>   Generate one AI tool format (repeatable)\n                      Supported: ${Object.keys(TOOL_LAYOUTS).join(', ')}, all\n  -h, --help          Show this help\n\nDefaults: all discovered skill groups and all supported tools.`);
+  console.log(`Usage: pnpm generate [options]\n\nOptions:\n  -g, --group <name>  Generate one skill group (repeatable)\n  -t, --tool <name>   Generate one AI tool format (repeatable)\n                      Supported: ${Object.keys(TOOL_LAYOUTS).join(', ')}, all\n  -h, --help          Show this help\n\nDefaults: all discovered skill groups and all supported tools.`);
 }
 
 async function main() {

@@ -29,12 +29,14 @@
 
 将所需 Skill 的完整目录复制到相应 Agent 的 Skills 位置。两个目录均只包含 Markdown 文件。Agent 需要能读取原书，并有可持久保存文本的工作区。[book-crawl](./skills/book-crawl/) · [book-translation](./skills/book-translation/)
 
-Codex 也可以通过仓库的迁移工具安装。在 `ying-skills` 目录运行以下命令。
+使用 Antigravity 时，在 `ying-skills` 目录运行以下命令。使用 Codex 时传入 `--tool codex`。两个工具都从项目的 `.agents/skills/` 加载 Skills。
 
 ```bash
 pnpm install
-pnpm migrate --path /书籍工作区的绝对路径 --group book-workflows --tool codex
+pnpm migrate --path /书籍工作区的绝对路径 --group book-workflows --tool antigravity
 ```
+
+在 Antigravity 桌面端或 CLI 可以用 `/book-crawl` 和 `/book-translation` 显式调用。[Antigravity 调用说明](https://antigravity.google/docs/skills/)
 
 ## 发起翻译
 

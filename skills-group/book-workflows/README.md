@@ -29,12 +29,14 @@ The workflow follows the book's reading order. It works with volumes, chapters, 
 
 Copy the complete Skill folders you need into the Skills location for your Agent. Both contain Markdown only. The Agent needs access to the source and a place to save text that survives a chat interruption. [book-crawl](./skills/book-crawl/) · [book-translation](./skills/book-translation/)
 
-For Codex, the repository can install the Skill into a book workspace. Run these commands from `ying-skills`.
+For Antigravity, run these commands from `ying-skills`. For Codex, use `--tool codex`. Both tools read the installed Skills from `.agents/skills/`.
 
 ```bash
 pnpm install
-pnpm migrate --path /path/to/book-workspace --group book-workflows --tool codex
+pnpm migrate --path /path/to/book-workspace --group book-workflows --tool antigravity
 ```
+
+In the Antigravity App or CLI, use `/book-crawl` or `/book-translation`. [Antigravity skill usage](https://antigravity.google/docs/skills/)
 
 ## Run a translation
 

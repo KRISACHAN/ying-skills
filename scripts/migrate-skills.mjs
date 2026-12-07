@@ -32,7 +32,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`Usage: pnpm migrate -- [options]\n\nInteractive mode is used for any omitted option.\n\nOptions:\n  -p, --path <path>    Target project path\n  -g, --group <name>   Skill group to migrate\n  -t, --tool <name>    AI tool format (repeatable, or all)\n  -y, --yes            Overwrite colliding skill files without confirmation\n  -h, --help           Show this help\n\nSupported tools: ${Object.keys(TOOL_LAYOUTS).join(', ')}, all`);
+  console.log(`Usage: pnpm migrate [options]\n\nInteractive mode is used for any omitted option.\n\nOptions:\n  -p, --path <path>    Target project path\n  -g, --group <name>   Skill group to migrate\n  -t, --tool <name>    AI tool format (repeatable, or all)\n  -y, --yes            Overwrite colliding skill files without confirmation\n  -h, --help           Show this help\n\nSupported tools: ${Object.keys(TOOL_LAYOUTS).join(', ')}, all`);
 }
 
 async function walkFiles(root, relative = '') {
@@ -128,12 +128,20 @@ async function main() {
     });
   }
 
-  await generateSkillGroup(group, tools);
+  const targets = new Map();
+  for (const tool of tools) {
+    const { label, root } = TOOL_LAYOUTS[tool];
+    const target = targets.get(root) ?? { tool, labels: [] };
+    target.labels.push(label);
+    targets.set(root, target);
+  }
+  await generateSkillGroup(group, [...targets.values()].map(({ tool }) => tool));
 
   const allCollisions = [];
-  for (const tool of tools) {
+  for (const { tool, labels } of targets.values()) {
+    const label = labels.join(' / ');
     const collisions = await existingCollisions(generatedToolRoot(group, tool), projectPath);
-    allCollisions.push(...collisions.map((file) => `[${tool}] ${file}`));
+    allCollisions.push(...collisions.map((file) => `[${label}] ${file}`));
   }
 
   if (allCollisions.length) {
@@ -155,9 +163,9 @@ async function main() {
     }
   }
 
-  for (const tool of tools) {
+  for (const { tool, labels } of targets.values()) {
     await mergeDirectory(generatedToolRoot(group, tool), projectPath);
-    console.log(`Merged ${TOOL_LAYOUTS[tool].label} format into ${projectPath}`);
+    console.log(`Merged ${labels.join(' / ')} format into ${projectPath}`);
   }
 
   console.log(
