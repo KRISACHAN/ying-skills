@@ -2,7 +2,7 @@
 
 # 书籍工作流
 
-面向书籍任务的通用 Skill Group，目前提供公开网页书籍抓取和整本或指定范围的翻译。Agent 可以用本地原文资料包衔接抓取和翻译。
+面向书籍任务的通用 Skill Group，提供公开网页书籍抓取、书籍翻译和 Google Cloud Translation v3 API 翻译。Agent 可以用本地原文资料包衔接抓取和翻译。
 
 ## Skills
 
@@ -10,6 +10,7 @@
 | --- | --- |
 | [`book-crawl`](./skills/book-crawl/SKILL.md) | 按阅读顺序保存公开网页书籍，交付本地原文、来源链接和覆盖报告。 |
 | [`book-translation`](./skills/book-translation/SKILL.md) | 翻译并审校来自本地文件、扫描件或网页版的书籍，保存断点并核对内容覆盖。 |
+| [`book-translation-api`](./skills/book-translation-api/SKILL.md) | 用 Google Cloud Translation Advanced v3 分批生成初译稿，支持续跑、审校与成品导出。 |
 
 ## 工作流程
 
@@ -27,7 +28,7 @@
 
 ## 安装
 
-将所需 Skill 的完整目录复制到相应 Agent 的 Skills 位置。两个目录均只包含 Markdown 文件。Agent 需要能读取原书，并有可持久保存文本的工作区。[book-crawl](./skills/book-crawl/) · [book-translation](./skills/book-translation/)
+将所需 Skill 的完整目录复制到相应 Agent 的 Skills 位置。Agent 需要能读取原书，并有可持久保存文本的工作区。API 翻译 Skill 附带配置模板。[book-crawl](./skills/book-crawl/) · [book-translation](./skills/book-translation/) · [book-translation-api](./skills/book-translation-api/)
 
 使用 Antigravity 时，在 `ying-skills` 目录运行以下命令。使用 Codex 时传入 `--tool codex`。两个工具都从项目的 `.agents/skills/` 加载 Skills。
 
@@ -36,7 +37,7 @@ pnpm install
 pnpm migrate --path /书籍工作区的绝对路径 --group book-workflows --tool antigravity
 ```
 
-在 Antigravity 桌面端或 CLI 可以用 `/book-crawl` 和 `/book-translation` 显式调用。[Antigravity 调用说明](https://antigravity.google/docs/skills/)
+在 Antigravity 桌面端或 CLI 可以用 `/book-crawl`、`/book-translation` 或 `/book-translation-api` 显式调用。[Antigravity 调用说明](https://antigravity.google/docs/skills/)
 
 ## 发起翻译
 
@@ -49,6 +50,16 @@ $book-translation 把这本书完整翻成简体中文。
 也可以指定目标语、书籍版本、翻译范围、术语表或一种以上的交付格式。例如在请求后加上「只交付 PDF」或「同时交付 Word 和 Markdown」。Agent 自行完成试译、审校、修订和交付。任务中断后，将已有的 `translation/` 工作区交给 Skill 即可接续。
 
 PDF (`.pdf`)、Word (`.docx`) 和 Markdown (`.md`) 都从同一份审定稿导出。Agent 逐个核验成品，并记录宿主无法生成的必需格式。未指定格式时，交付 Markdown 和完成报告，宿主支持时一并交付 Word。
+
+## 使用 Google Cloud Translation v3 翻译
+
+配置 Google Cloud 项目和已有服务账号或 Application Default Credentials。原先给 `book-translator` 设置的 `GOOGLE_CLOUD_*`、`GOOGLE_CLIENT_EMAIL` 和 `GOOGLE_PRIVATE_KEY` 可以复用。[配置模板](./skills/book-translation-api/assets/.env.example) · [API 调用说明](./skills/book-translation-api/references/google-cloud.md)
+
+```text
+$book-translation-api 用 Google Cloud Translation v3 把这本书翻成简体中文，只交付 PDF。
+```
+
+Agent 分批调用 API、保存可续跑的译稿、审校并导出指定格式。也可以先要求估算字符数，再决定是否执行。
 
 ## 抓取公开网页书籍
 

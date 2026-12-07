@@ -155,4 +155,4 @@ pnpm migrate -- \
 
 ### [书籍工作流](./skills-group/book-workflows/README.zh-CN.md)
 
-可迁移的网页书籍抓取和翻译 Skills。Agent 将公开网页版保存为本地原文资料包，供翻译直接接手，并用 Markdown 档案保存两个阶段的进度。
+可迁移的网页书籍抓取和翻译 Skills，支持 Agent 翻译和 Google Cloud Translation v3 API 翻译。两种方式均可接手本地原文资料包，并从存档继续执行。
