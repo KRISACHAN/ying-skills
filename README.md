@@ -155,4 +155,4 @@ Then invoke the generated `local-workspace` Skill. It guides workspace-root sele
 
 ### [Book Workflows](./skills-group/book-workflows/)
 
-Portable Skills for saving public web books and translating book files, scans, and web editions. They support Agent-led and Google Cloud Translation v3 translation with a shared source handoff and checkpoints.
+Portable Skills for collecting public web books or articles, reviewing translations, and generating Seed Audio 1.5 MP3 narration. Run an individual stage or use the pipeline to hand off source, translation, and audio in one resumable task.

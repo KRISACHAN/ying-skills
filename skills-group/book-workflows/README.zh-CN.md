@@ -2,7 +2,7 @@
 
 # 书籍工作流
 
-面向书籍任务的通用 Skill Group，提供公开网页书籍抓取、书籍翻译和 Google Cloud Translation v3 API 翻译。Agent 可以用本地原文资料包衔接抓取和翻译。
+可迁移的书籍 Skill Group，支持抓取公开网页书籍与文章、翻译审校和 Seed Audio 1.5 朗读。
 
 ## Skills
 
@@ -11,6 +11,8 @@
 | [`book-crawl`](./skills/book-crawl/SKILL.md) | 按阅读顺序保存公开网页书籍，交付本地原文、来源链接和覆盖报告。 |
 | [`book-translation`](./skills/book-translation/SKILL.md) | 翻译并审校来自本地文件、扫描件或网页版的书籍，保存断点并核对内容覆盖。 |
 | [`book-translation-api`](./skills/book-translation-api/SKILL.md) | 用 Google Cloud Translation Advanced v3 分批生成初译稿，支持续跑、审校与成品导出。 |
+| [`book-audio-api`](./skills/book-audio-api/SKILL.md) | 用 Seed Audio 1.5 将已核验原文或审定译文生成 MP3。 |
+| [`book-pipeline`](./skills/book-pipeline/SKILL.md) | 在同一可续跑任务中完成抓取、翻译、审校和音频交付。 |
 
 ## 工作流程
 
@@ -28,7 +30,7 @@
 
 ## 安装
 
-将所需 Skill 的完整目录复制到相应 Agent 的 Skills 位置。Agent 需要能读取原书，并有可持久保存文本的工作区。API 翻译 Skill 附带配置模板。[book-crawl](./skills/book-crawl/) · [book-translation](./skills/book-translation/) · [book-translation-api](./skills/book-translation-api/)
+迁移整个 Skill Group 会一并打包各 Skill 的共享规范。Agent 需要能读取原书，并有可持久保存任务文件的工作区。
 
 使用 Antigravity 时，在 `ying-skills` 目录运行以下命令。使用 Codex 时传入 `--tool codex`。两个工具都从项目的 `.agents/skills/` 加载 Skills。
 
@@ -37,7 +39,25 @@ pnpm install
 pnpm migrate --path /书籍工作区的绝对路径 --group book-workflows --tool antigravity
 ```
 
-在 Antigravity 桌面端或 CLI 可以用 `/book-crawl`、`/book-translation` 或 `/book-translation-api` 显式调用。[Antigravity 调用说明](https://antigravity.google/docs/skills/)
+在 Antigravity 桌面端或 CLI 用斜杠加 Skill 名称显式调用，例如 `/book-pipeline`。[Antigravity 调用说明](https://antigravity.google/docs/skills/)
+
+## 交付朗读音频
+
+```text
+$book-pipeline 使用三篇伊索寓言示例，审校简体中文译文，规划独立的中英文 MP3。本次只做 dry-run。
+```
+
+已有原文或审定译文时可单独调用 `$book-audio-api`。音频 dry-run 只输出计划。[伊索寓言示例](./skills/book-pipeline/assets/example-aesop.json) · [音频配置模板](./skills/book-audio-api/assets/.env.example)
+
+Google Cloud 翻译和 Ark 音频共用项目根目录的 `.env`。按实际使用的服务填写凭据，也可以在调用时指定其他配置文件。[完整项目配置模板](./references/.env.example)
+
+译风、语速、口音等要求可以直接说，也可以引用已有提示词。没有额外要求时，直接发起任务即可。
+
+在仓库根目录运行下列命令进行离线回归。也可将 `AUDIO_TEST_EXAMPLE_WORKSPACE` 指向已完成原文与审定稿交接的寓言任务目录，使用真实文本组成的 manifest 跑同一套 mock。
+
+```bash
+node --test skills-group/book-workflows/skills/book-audio-api/scripts/generate-audio.test.mjs
+```
 
 ## 发起翻译
 

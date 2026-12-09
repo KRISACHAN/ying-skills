@@ -11,6 +11,8 @@ description: Translates an entire book or a specified range from files, scans, o
 
 本 Skill 由 Markdown 指令组成。主流程使用宿主已有的原文读取、翻译和持久写入能力。提取、OCR、文本比较和装订按书籍及宿主选用可用工具。交接依据为可直接读取的 Markdown 档案。
 
+用户给出译风或引用翻译提示词时，理解相关要求并用于试译与审校。编排需要音频时，交接通过审校的有序单元、审定稿路径、精确边界及审核记录。[跨阶段交接](../../references/pipeline-contract.md)
+
 ## 持续执行
 
 - 主 Agent 负责勘察、翻译、审校、恢复和交付。默认用当前 Agent 的模型能力分批翻译。根据宿主实际支持和任务授权，可内部使用子 Agent 或受支持的续跑机制。主 Agent 跟踪执行结果、处理失败并验收，用户只发起一次任务。子任务应使用各自的暂存文件，主 Agent 统一写入任务目录和审核记录。

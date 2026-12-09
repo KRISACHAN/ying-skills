@@ -52,6 +52,13 @@ export function generatedToolRoot(group, tool) {
   return path.join(groupsRoot, group, '.generated', tool);
 }
 
+function includeSkillFile(source) {
+  const name = path.basename(source);
+  if (name === '.env.example') return true;
+  return name !== '.env' && !name.startsWith('.env.') &&
+    !/\.(?:pem|key|p12|pfx)$/iu.test(name);
+}
+
 export async function generateSkillGroup(group, tools = ['all']) {
   const groupDir = path.join(groupsRoot, group);
   const skillsDir = path.join(groupDir, 'skills');
@@ -89,10 +96,11 @@ export async function generateSkillGroup(group, tools = ['all']) {
         continue;
       }
 
-      await cp(sourceSkill, targetSkill, { recursive: true, force: true });
+      await cp(sourceSkill, targetSkill, { recursive: true, force: true, filter: includeSkillFile });
       await cp(referencesDir, path.join(targetSkill, 'references', '_shared'), {
         recursive: true,
         force: true,
+        filter: includeSkillFile,
       });
 
       const generatedSkillFile = path.join(targetSkill, 'SKILL.md');

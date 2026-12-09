@@ -155,4 +155,4 @@ pnpm migrate -- \
 
 ### [书籍工作流](./skills-group/book-workflows/README.zh-CN.md)
 
-可迁移的网页书籍抓取和翻译 Skills，支持 Agent 翻译和 Google Cloud Translation v3 API 翻译。两种方式均可接手本地原文资料包，并从存档继续执行。
+可迁移的公开网页书籍与文章抓取、翻译审校和 Seed Audio 1.5 MP3 朗读 Skills。各阶段可独立使用，也可在一个任务中衔接原文、译文和音频并按断点恢复。

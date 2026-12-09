@@ -2,7 +2,7 @@
 
 ## 本机配置
 
-优先使用用户已经配置的环境变量、凭据或明确指定的本机配置文件。需要新配置时，按 [环境变量模板](../assets/.env.example) 准备仅在本机保存的 `.env`。项目需启用 Cloud Translation API，具备计费设置，且调用身份有使用该项目执行翻译的权限。[Google Cloud 设置](https://docs.cloud.google.com/translate/docs/setup)
+用户明确指定配置文件时使用该文件，默认读项目根目录的 `.env`。已注入的环境变量优先，已有 ADC 可以直接复用。需要新配置时，按 [Google 环境变量模板](../assets/.env.example) 准备本机配置。与音频一起编排时使用 `book-pipeline` 入口提供的完整项目模板。项目需启用 Cloud Translation API，具备计费设置，且调用身份有使用该项目执行翻译的权限。[Google Cloud 设置](https://docs.cloud.google.com/translate/docs/setup)
 
 | 配置 | 用途 |
 | --- | --- |

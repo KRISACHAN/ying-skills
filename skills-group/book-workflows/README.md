@@ -2,7 +2,7 @@
 
 # Book Workflows
 
-A portable Skill Group for working with books. It saves public web books and translates entire books or selected ranges, with Google Cloud Translation v3 as a separate workflow. The Agent can hand a local source package directly from collection to translation.
+A portable Skill Group for collecting public web books and articles, reviewing translations, and producing Seed Audio 1.5 narration.
 
 ## Skills
 
@@ -11,6 +11,8 @@ A portable Skill Group for working with books. It saves public web books and tra
 | [`book-crawl`](./skills/book-crawl/SKILL.md) | Save a public web book in reading order, with local source files, origin links, and a coverage report. |
 | [`book-translation`](./skills/book-translation/SKILL.md) | Translate and review a book from a local file, scan, or web edition, with clear checkpoints and coverage checks. |
 | [`book-translation-api`](./skills/book-translation-api/SKILL.md) | Use Google Cloud Translation Advanced v3 for the draft, with batch checkpoints, review, and format-specific delivery. |
+| [`book-audio-api`](./skills/book-audio-api/SKILL.md) | Turn verified source text or reviewed translations into MP3 narration with Seed Audio 1.5. |
+| [`book-pipeline`](./skills/book-pipeline/SKILL.md) | Run collection, translation, review, and narration from a single resumable task. |
 
 ## Workflow
 
@@ -28,7 +30,7 @@ The workflow follows the book's reading order. It works with volumes, chapters, 
 
 ## Install
 
-Copy the complete Skill folders you need into the Skills location for your Agent. The Agent needs access to the source and a place to save text that survives a chat interruption. The API Skill also includes a configuration template. [book-crawl](./skills/book-crawl/) · [book-translation](./skills/book-translation/) · [book-translation-api](./skills/book-translation-api/)
+Migrate this group into the Agent's project to bundle each Skill with the shared workflow references. The Agent needs access to the source and a directory where task files can survive a chat interruption.
 
 For Antigravity, run these commands from `ying-skills`. For Codex, use `--tool codex`. Both tools read the installed Skills from `.agents/skills/`.
 
@@ -37,7 +39,25 @@ pnpm install
 pnpm migrate --path /path/to/book-workspace --group book-workflows --tool antigravity
 ```
 
-In the Antigravity App or CLI, use `/book-crawl`, `/book-translation`, or `/book-translation-api`. [Antigravity skill usage](https://antigravity.google/docs/skills/)
+In the Antigravity App or CLI, use the Skill name with a slash, such as `/book-pipeline`. [Antigravity skill usage](https://antigravity.google/docs/skills/)
+
+## Produce a narrated edition
+
+```text
+$book-pipeline Use the three-fable Aesop example. Review the Simplified Chinese translation, and plan separate English and Chinese MP3s. Dry-run only.
+```
+
+Use `$book-audio-api` by itself for an existing source or reviewed manuscript. The audio dry-run reports the plan without sending requests. [Aesop example](./skills/book-pipeline/assets/example-aesop.json) · [Audio configuration](./skills/book-audio-api/assets/.env.example)
+
+Google Cloud translation and Ark audio share the project root's `.env`. Fill in the credentials for the services you use, or specify an alternate configuration file in the request. [Complete project template](./references/.env.example)
+
+Describe any preferences for translation style, pace, or accent in the request, or reference an existing prompt. Both are optional.
+
+Run the offline regression suite from the repository root. Set `AUDIO_TEST_EXAMPLE_WORKSPACE` to a prepared Aesop task directory to use its source and reviewed translation manifest in the same mock suite.
+
+```bash
+node --test skills-group/book-workflows/skills/book-audio-api/scripts/generate-audio.test.mjs
+```
 
 ## Run a translation
 

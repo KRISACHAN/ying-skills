@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "url": "https://www.gutenberg.org/files/11339/11339-h/11339-h.htm",
+    "titles": ["THE FOX AND THE GRAPES", "THE LION AND THE MOUSE", "THE NORTH WIND AND THE SUN"]
+  },
+  "translation": {
+    "provider": "agent",
+    "targetLanguage": "zh-CN",
+    "formats": ["md"]
+  },
+  "audio": {
+    "provider": "seed-audio",
+    "mode": "narration",
+    "languages": ["source", "target"],
+    "format": "mp3",
+    "watermark": true,
+    "includeSubtitles": true,
+    "maxRequests": 6,
+    "maxEstimatedMinutes": 15
+  }
+}
