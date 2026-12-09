@@ -13,6 +13,12 @@ node /path/to/book-audio-api/scripts/generate-audio.mjs --workspace ./task --man
 
 使用 Node.js 20+，从 dotenv 加载需要 20.12+。默认读取项目根的 `.env`。将项目根作为命令工作目录，任务可以输出到子目录。用户明确指定其他配置时传入 `--env-file`，相对路径按项目根解析。已注入的进程环境优先。dry-run 的 `envFile` 会显示选定位置和文件是否存在，密钥不足仍可规划。缺少默认文件或 API Key 时，把完整 [.env.example](../assets/.env.example) 提供给用户，说明只有 `ARK_API_KEY` 是生成所需的配置。API Key 仅用于官方 Ark HTTPS 地址，下载 GET 不附带 API Key；两类请求均拒绝重定向。
 
+## 规划每篇朗读
+
+先把同一篇、同一语种的标题和正文按阅读顺序编成一份朗读文本。用实际语速、段间停顿估算整篇时长，并统计包括声音指令和台词在内的最终 prompt 字符数。预计时长至多 5 分钟、且 prompt 至多 10,000 字符时，同篇同语种只放一个 manifest 条目，用户明确要求分段时除外。标题、段落和对话可在一个请求中保留自然停顿，续跑可以整篇为单位。
+
+5 分钟用于给单次 6 分钟硬上限留出余量。整篇预计超过 5 分钟、最终 prompt 超出字符限制、实测发生截断，或用户明确要求分段时，才沿自然段或句子边界拆分。超长文章拆分后可把每段控制在 2–4 分钟。dry-run 同篇同语种出现多个请求时，核对整篇估时、字符数和实际分段原因，然后再提交。比如预计 2 分多钟、完整 prompt 约 700 字符的报道，标题与正文一起生成一份 MP3。
+
 ## Manifest
 
 ```json
@@ -43,7 +49,7 @@ node /path/to/book-audio-api/scripts/generate-audio.mjs --workspace ./task --man
 }
 ```
 
-`finalPrompt` 必须完整包含对应纯文本文件去掉首尾空白后的台词，含指令在内最多 10,000 字符。脚本维护最终发出的请求指纹。标题和正文均为朗读内容，事先决定哪些脚注、图像说明或标记应读。长文按段落或句子切分，目标 2–4 分钟，通常在 5 分钟以内，硬上限 6 分钟。即便估算合理仍要检查实物是否截断。不同语种或文章的风格应进入各自的最终 prompt。
+`finalPrompt` 必须完整包含对应纯文本文件去掉首尾空白后的台词。事先决定哪些脚注、图像说明或标记应读。不同语种或文章的风格应进入各自的最终 prompt。脚本维护最终发出的请求指纹。
 
 可选 `audio.sampleRate`、`speechRate`、`loudnessRate`、`pitchRate` 映射为真正的请求字段。参考音频为 `audio.referenceAudio` 或分段级 `referenceAudio` 数组，每项包含 `url`。已注册引用用 `speaker://` 或 `file://`；直接 HTTPS 参考 URL 另需 `version`，用版本或 SHA-256 标记内容，按数组次序在 prompt 中用 `@音频1` 等引用。直接 URL 指向用户授权的 MP3/WAV，每段 2–30 秒且不超过 15 MB，最多 6 个参考。脚本不会上传本地参考文件。
 
@@ -56,5 +62,6 @@ node /path/to/book-audio-api/scripts/generate-audio.mjs --workspace ./task --man
 - 用户明确授权后，可用 `--retry-segment <id>` 提交需要重新生成的指定段落，且使用同一台账。配置提高 `maxRequests` 不会扩充历史授权，用户确实提高了任务的累计授权时传入 `--authorize-max-requests <累计上限>`，并同步任务配置。所有 POST 尝试均计数，下载不计数。超过预算、权限错误或持续限流时查看结构化摘要。
 - 金额上限需要明确的单位价格、币种与计费步长。对每次拟提交以及结果未知的请求，用 6 分钟上界预留；对已确认成功的请求记录 API 返回的计费用量。实际扣费以账单为准。估算分钟上限只用于计划。
 - 音频先做媒体类型、签名、非空和 SHA-256 校验。FFmpeg 在命令搜索路径中可用时还会完整解码；否则标记 `decoder_unavailable`，由宿主可用的工具补做。听检或独立转写用于确认内容覆盖、语种和风格。逐段核对实际时长；拿到字幕或状态 `downloaded` 时，内容核验仍是 `pending`。
+- 同篇同语种的技术性分段按正文顺序合并成一个交付 MP3，工作分段留作续跑。检查成品可解码、衔接顺序和总时长。使用已有片段完成合并，避免重新提交。用户明确要求分文件时依其要求交付。合并工具缺失或合成失败时，在报告中标明单文件成品待完成。
 
 同步接口和响应结构见 [火山方舟音频生成 API](https://console.volcengine.com/ark/region%3Acn-beijing/docs/generate-audio-api)。
