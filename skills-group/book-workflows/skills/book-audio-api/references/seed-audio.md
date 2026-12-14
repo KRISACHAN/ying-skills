@@ -21,6 +21,8 @@ node /path/to/book-audio-api/scripts/generate-audio.mjs --workspace ./task --man
 
 ## Manifest
 
+此清单仅供方舟脚本使用。在 `book-audio` 完成选择后单独生成，勿把全局的 `auto` 或 `agent` 配置传给脚本。旧版未标注服务的方舟清单仍可恢复。回退时脚本只统计方舟尝试，若任务有总次数上限，脚本累计上限至多为总上限减去已占用的宿主次数。剩余额度不足时不提交。沿用原任务目录、已有方舟记录和用户明确授权的上限。
+
 ```json
 {
   "schemaVersion": 1,
@@ -28,6 +30,7 @@ node /path/to/book-audio-api/scripts/generate-audio.mjs --workspace ./task --man
   "maxRequests": 6,
   "maxEstimatedMinutes": 15,
   "audio": {
+    "provider": "seed-audio",
     "mode": "narration",
     "format": "mp3",
     "watermark": true,

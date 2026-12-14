@@ -135,6 +135,40 @@ test('three Aesop fables plan six bilingual segments without credentials or netw
   assert.equal(JSON.parse(result.stdout).plannedRequests, 6);
 });
 
+test('Ark rejects unresolved, agent-only and mixed plans before accessing credentials or submitting', async t => {
+  const { root, options, manifest, save } = await setup(t);
+  const mock = mockTransport();
+  const invalidEnv = { ...options, envFile: path.join(root, 'not-present.env') };
+  assert.equal(example.audio.provider, 'auto');
+  for (const provider of [example.audio.provider, 'agent', 'seko']) {
+    manifest.audio.provider = provider;
+    await save();
+    await assert.rejects(runAudio(invalidEnv, effects(mock)), /seed-audio manifest/u);
+  }
+  manifest.audio.provider = 'seed-audio';
+  manifest.segments.at(-1).provider = 'agent';
+  await save();
+  await assert.rejects(runAudio(options, effects(mock)), /seed-audio manifest/u);
+  assert.equal(mock.posts.length, 0);
+  await assert.rejects(readFile(path.join(root, ledgerPath)), { code: 'ENOENT' });
+});
+
+test('an explicit Ark fallback submits only the selected language and resumes without duplicates', async t => {
+  const { options, manifest, save } = await setup(t);
+  const mock = mockTransport();
+  manifest.audio.provider = 'seed-audio';
+  manifest.segments = manifest.segments.filter(segment => segment.language === 'en');
+  manifest.maxRequests = 3;
+  await save();
+  const result = await runAudio(options, effects(mock));
+  assert.equal(result.attemptsThisRun, 3);
+  assert.deepEqual(mock.posts.map(post => post.body.content.at(-1).text),
+    manifest.segments.map(segment => segment.finalPrompt));
+  const resumed = await runAudio(options, effects(mock));
+  assert.equal(resumed.attemptsThisRun, 0);
+  assert.equal(mock.posts.length, 3);
+});
+
 test('CLI selects the project dotenv by default and never falls back to the task dotenv', async t => {
   const { root } = await setup(t);
   const project = path.join(await realpath(root), 'project');

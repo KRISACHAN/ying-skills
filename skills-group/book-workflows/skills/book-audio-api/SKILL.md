@@ -1,9 +1,11 @@
 ---
 name: book-audio-api
-description: Generates and resumes MP3 narration from reviewed book or article text with the Volcengine Ark Seed Audio 1.5 API. Use for standalone narration, per-language voice prompts, subtitles, or the audio phase of a book pipeline.
+description: Generate or resume MP3 narration with Volcengine Ark Seed Audio 1.5. Use for explicit requests such as “用火山的 API 转语音” or “指定火山方舟朗读”, existing Ark jobs, or confirmed fallback from book-audio. For general narration use book-audio first.
 ---
 
 # Seed Audio 1.5 朗读
+
+用户指定本 Skill 或要求用火山 API 转语音时直接使用方舟，无需先试宿主工具。恢复已有方舟任务或接收 `book-audio` 确认的回退时也使用本 Skill。普通朗读优先读取同组 `book-audio/SKILL.md`。先核对未决任务、外发权限和剩余预算，将确需方舟处理的条目写入专用清单，设 `audio.provider` 为 `seed-audio`。不要重复提交符合要求的成品、处理中或结果未知的条目。
 
 接收已核验的原文、审定译文或已有音频任务。可以直接说“用普通话朗读这份审定译文，交付 MP3”，也可以引用提示词来说明语音要求。用户引用了就阅读并应用相关要求；否则根据正文和当前描述准备朗读。先读 [调用与验收](references/seed-audio.md)；接手上游任务时查阅 [交接约定](../../references/pipeline-contract.md)。
 

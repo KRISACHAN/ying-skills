@@ -1,5 +1,7 @@
 # Book Workflows：Seed Audio 1.5 与端到端工作流技术方案
 
+> 2026-12-14 更新。本文保留方舟版的原始设计。现在由 [book-audio](../skills-group/book-workflows/skills/book-audio/SKILL.md) 默认优先调用宿主语音工具。以下方舟配置、请求限制和脚本只适用于明确选择或确需回退到 Seed Audio 的部分。现行流程见[编排规范](../skills-group/book-workflows/skills/book-pipeline/references/workflow.md)。
+
 日期：2026-12-09｜状态：实施规范｜目标仓库：`KRISACHAN/ying-skills`｜基准分支：`prod`
 
 本文是交给本地 Agent 的实施规范，不是已经实现或通过真实 API 测试的功能说明。实施时先检查本地 HEAD、工作区及仓库约定，以实际代码和官方接口为准；保留用户已有改动，不自动推送或合并。无需另建应用或服务。

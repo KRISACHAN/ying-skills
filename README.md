@@ -155,4 +155,4 @@ Then invoke the generated `local-workspace` Skill. It guides workspace-root sele
 
 ### [Book Workflows](./skills-group/book-workflows/)
 
-Portable Skills for collecting public web books or articles, reviewing translations, and generating Seed Audio 1.5 MP3 narration. Run an individual stage or use the pipeline to hand off source, translation, and audio in one resumable task.
+Portable Skills for collecting public web books or articles, reviewing translations, and narrating them with the current agent’s speech tools. Volcengine Ark Seed Audio 1.5 can handle unsupported parts. Run an individual stage or use the resumable pipeline.

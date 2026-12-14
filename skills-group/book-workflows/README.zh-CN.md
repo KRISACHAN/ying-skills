@@ -2,7 +2,7 @@
 
 # 书籍工作流
 
-可迁移的书籍 Skill Group，支持抓取公开网页书籍与文章、翻译审校和 Seed Audio 1.5 朗读。
+可迁移的书籍 Skill Group，支持抓取公开网页书籍与文章、翻译审校和多语言朗读。翻译和朗读默认优先使用当前 Agent 的能力。
 
 ## Skills
 
@@ -11,7 +11,8 @@
 | [`book-crawl`](./skills/book-crawl/SKILL.md) | 按阅读顺序保存公开网页书籍，交付本地原文、来源链接和覆盖报告。 |
 | [`book-translation`](./skills/book-translation/SKILL.md) | 翻译并审校来自本地文件、扫描件或网页版的书籍，保存断点并核对内容覆盖。 |
 | [`book-translation-api`](./skills/book-translation-api/SKILL.md) | 用 Google Cloud Translation Advanced v3 分批生成初译稿，支持续跑、审校与成品导出。 |
-| [`book-audio-api`](./skills/book-audio-api/SKILL.md) | 用 Seed Audio 1.5 将已核验原文或审定译文生成 MP3。 |
+| [`book-audio`](./skills/book-audio/SKILL.md) | 用当前 Agent 的语音工具朗读已核验原文或审定译文，必要时按篇、按语种回退。 |
+| [`book-audio-api`](./skills/book-audio-api/SKILL.md) | 专门处理火山方舟 Seed Audio 1.5 的生成、恢复和核验。 |
 | [`book-pipeline`](./skills/book-pipeline/SKILL.md) | 在同一可续跑任务中完成抓取、翻译、审校和音频交付。 |
 
 ## 工作流程
@@ -47,13 +48,23 @@ pnpm migrate --path /书籍工作区的绝对路径 --group book-workflows --too
 $book-pipeline 使用三篇伊索寓言示例，审校简体中文译文，规划独立的中英文 MP3。本次只做 dry-run。
 ```
 
-已有原文或审定译文时可单独调用 `$book-audio-api`。音频 dry-run 只输出计划。[伊索寓言示例](./skills/book-pipeline/assets/example-aesop.json) · [音频配置模板](./skills/book-audio-api/assets/.env.example)
+已有原文或审定译文时，直接用 `$book-audio`。在支持本地文件的小浣熊等宿主中，也可让 Agent 读取本组的 `skills/book-audio/SKILL.md` 或 `skills/book-pipeline/SKILL.md`，保留共享规范和其他 Skill 的目录结构。
 
-Google Cloud 翻译和 Ark 音频共用项目根目录的 `.env`。按实际使用的服务填写凭据，也可以在调用时指定其他配置文件。[完整项目配置模板](./references/.env.example)
+| 需求 | `audio.provider` | 调用示例 |
+| --- | --- | --- |
+| 优先宿主，无法完成时回退 | `auto`（默认） | `$book-audio 把这三篇审定稿分别读成 MP3。` |
+| 仅用宿主 | `agent` | `$book-audio 只用小浣熊中的 Seko，无法生成时保留朗读稿。` |
+| 指定火山方舟 | `seed-audio` | `$book-audio 用火山的 API 把这篇中文译文转成语音。` |
+
+也可以说“把这本书翻译成中文，用火山的 API 转语音”。`book-pipeline` 会保留原有翻译方式，朗读直接使用方舟 Seed Audio 1.5。说“做不了再用火山”则保留自动选择。
+
+在小浣熊中优先检查 Seko 是否可调用，其他宿主检查各自的语音工具。宿主能完成时无需方舟密钥。若只有英文无法合成，就只为英文评估方舟。dry-run 不试音、不提交合成。正式回退遵守外发限制和已有付费授权，结果未知的任务先查询原服务。
+
+Google Cloud 翻译和方舟音频按需共用项目根目录的 `.env`，也可指定其他配置文件。[三篇寓言示例](./skills/book-pipeline/assets/example-aesop.json) · [方舟配置](./skills/book-audio-api/assets/.env.example) · [完整项目模板](./references/.env.example)
 
 译风、语速、口音等要求可以直接说，也可以引用已有提示词。没有额外要求时，直接发起任务即可。
 
-在仓库根目录运行下列命令进行离线回归。也可将 `AUDIO_TEST_EXAMPLE_WORKSPACE` 指向已完成原文与审定稿交接的寓言任务目录，使用真实文本组成的 manifest 跑同一套 mock。
+在仓库根目录运行下列命令验证方舟脚本。也可将 `AUDIO_TEST_EXAMPLE_WORKSPACE` 指向备有六份朗读稿和方舟专用 manifest 的寓言任务目录。离线测试不调用宿主语音工具。
 
 ```bash
 node --test skills-group/book-workflows/skills/book-audio-api/scripts/generate-audio.test.mjs

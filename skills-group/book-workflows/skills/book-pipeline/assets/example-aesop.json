@@ -10,7 +10,7 @@
     "formats": ["md"]
   },
   "audio": {
-    "provider": "seed-audio",
+    "provider": "auto",
     "mode": "narration",
     "languages": ["source", "target"],
     "format": "mp3",

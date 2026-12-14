@@ -107,6 +107,11 @@ export async function loadPlan(root, options, processEnv) {
   const manifest = await readJson(file, 'the audio manifest');
   requireValue(manifest?.schemaVersion === 1 && idPattern.test(manifest.splitVersion ?? '') &&
     Array.isArray(manifest.segments) && manifest.segments.length > 0, 'Invalid audio manifest version, splitVersion or segments.');
+  // Legacy Ark manifests omit the provider. Never send an unresolved or mixed plan to Ark.
+  for (const provider of [manifest.provider, manifest.audio?.provider, ...manifest.segments.map(segment => segment?.provider)]) {
+    requireValue(provider === undefined || provider === 'seed-audio',
+      'Ark requires a seed-audio manifest. Resolve the provider in book-audio first.');
+  }
   const mode = manifest.audio?.mode ?? 'narration';
   requireValue(mode === 'narration', 'The runner implements narration mode.');
   const { env, envFile } = await readEnv(options.envFile, processEnv);

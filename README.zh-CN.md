@@ -155,4 +155,4 @@ pnpm migrate -- \
 
 ### [书籍工作流](./skills-group/book-workflows/README.zh-CN.md)
 
-可迁移的公开网页书籍与文章抓取、翻译审校和 Seed Audio 1.5 MP3 朗读 Skills。各阶段可独立使用，也可在一个任务中衔接原文、译文和音频并按断点恢复。
+抓取公开书籍与文章、翻译审校并生成朗读音频。默认优先使用当前 Agent 的语音能力，无法完成的部分可回退到火山方舟 Seed Audio 1.5。各阶段可独立使用，也可串联后按断点恢复。

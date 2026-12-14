@@ -2,7 +2,7 @@
 
 # Book Workflows
 
-A portable Skill Group for collecting public web books and articles, reviewing translations, and producing Seed Audio 1.5 narration.
+A portable Skill Group for collecting public web books and articles, reviewing translations, and producing multilingual narration. Translation and narration prefer the current agent’s capabilities by default.
 
 ## Skills
 
@@ -11,7 +11,8 @@ A portable Skill Group for collecting public web books and articles, reviewing t
 | [`book-crawl`](./skills/book-crawl/SKILL.md) | Save a public web book in reading order, with local source files, origin links, and a coverage report. |
 | [`book-translation`](./skills/book-translation/SKILL.md) | Translate and review a book from a local file, scan, or web edition, with clear checkpoints and coverage checks. |
 | [`book-translation-api`](./skills/book-translation-api/SKILL.md) | Use Google Cloud Translation Advanced v3 for the draft, with batch checkpoints, review, and format-specific delivery. |
-| [`book-audio-api`](./skills/book-audio-api/SKILL.md) | Turn verified source text or reviewed translations into MP3 narration with Seed Audio 1.5. |
+| [`book-audio`](./skills/book-audio/SKILL.md) | Narrate verified source text or reviewed translations using the agent’s speech tools, with fallback per article and language. |
+| [`book-audio-api`](./skills/book-audio-api/SKILL.md) | Generate, resume and verify narration specifically with Volcengine Ark Seed Audio 1.5. |
 | [`book-pipeline`](./skills/book-pipeline/SKILL.md) | Run collection, translation, review, and narration from a single resumable task. |
 
 ## Workflow
@@ -47,13 +48,23 @@ In the Antigravity App or CLI, use the Skill name with a slash, such as `/book-p
 $book-pipeline Use the three-fable Aesop example. Review the Simplified Chinese translation, and plan separate English and Chinese MP3s. Dry-run only.
 ```
 
-Use `$book-audio-api` by itself for an existing source or reviewed manuscript. The audio dry-run reports the plan without sending requests. [Aesop example](./skills/book-pipeline/assets/example-aesop.json) · [Audio configuration](./skills/book-audio-api/assets/.env.example)
+For an existing source or reviewed manuscript, use `$book-audio`. Hosts with local file access can also read `skills/book-audio/SKILL.md` or `skills/book-pipeline/SKILL.md` from this group. Keep the shared references and sibling Skills together.
 
-Google Cloud translation and Ark audio share the project root's `.env`. Fill in the credentials for the services you use, or specify an alternate configuration file in the request. [Complete project template](./references/.env.example)
+| Preference | `audio.provider` | Example |
+| --- | --- | --- |
+| Agent first, fallback if needed | `auto` (default) | `$book-audio Narrate these three reviewed articles as separate MP3s.` |
+| Agent only | `agent` | `$book-audio Use only Seko in 小浣熊. Save the scripts if unavailable.` |
+| Explicit Ark request | `seed-audio` | `$book-audio Use the Volcengine API to narrate this translation.` |
+
+In `book-pipeline`, “translate this book into Chinese and use the Volcengine API for narration” selects Ark Seed Audio 1.5 without trying host speech tools or changing the translation provider. “Use Ark if needed” keeps automatic selection.
+
+Check for Seko in 小浣熊 or equivalent speech tools in other hosts. Agent narration needs no Ark key. If only English is unsupported, consider Ark only for English. Dry-runs never synthesize speech. Respect data sharing restrictions and spending approvals. Resolve pending jobs with the original provider before switching.
+
+Google Cloud translation and Ark narration can share a project-root `.env` or use a specified configuration file. [Aesop example](./skills/book-pipeline/assets/example-aesop.json) · [Ark configuration](./skills/book-audio-api/assets/.env.example) · [Complete project template](./references/.env.example)
 
 Describe any preferences for translation style, pace, or accent in the request, or reference an existing prompt. Both are optional.
 
-Run the offline regression suite from the repository root. Set `AUDIO_TEST_EXAMPLE_WORKSPACE` to a prepared Aesop task directory to use its source and reviewed translation manifest in the same mock suite.
+Run the offline Ark tests from the repository root. Optionally set `AUDIO_TEST_EXAMPLE_WORKSPACE` to an Aesop task directory with six reading texts and an Ark-specific manifest. These tests do not invoke the host's speech tools.
 
 ```bash
 node --test skills-group/book-workflows/skills/book-audio-api/scripts/generate-audio.test.mjs
